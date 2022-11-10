@@ -20,7 +20,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "mbd.mahive",
+      "package": "com.mbd.mahive",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
