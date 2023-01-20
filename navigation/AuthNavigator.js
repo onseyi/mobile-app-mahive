@@ -17,6 +17,7 @@ import RecentEventList from '../screens/RecentEventList';
 import MonthEventList from '../screens/MonthEventList';
 import TicketType from '../screens/TicketType';
 import Tabs from '../navigation/Tabs';
+import NewPassword from '../screens/NewPassword';
 
 const Stack = createStackNavigator();
 
@@ -76,7 +77,10 @@ const AuthNavigator = () => {
             <Stack.Screen name="ArtistDetails" component={ArtistDetails} />     
 
             {/* TicketType */}
-            <Stack.Screen name="TicketType" component={TicketType} />     
+            <Stack.Screen name="TicketType" component={TicketType} />    
+
+            {/* NewPassword */}
+            <Stack.Screen name="NewPassword" component={NewPassword} />     
 
             {/* SearchItem */}
             <Stack.Screen name="SearchItem" options={{gestureEnabled: false}} component={SearchItem} /> 

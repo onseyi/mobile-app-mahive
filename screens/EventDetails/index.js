@@ -595,13 +595,28 @@ const EventDetails = ( {navigation, route} ) => {
 
                                             {/* --------- Details --------- */}
                                             <View style={styles.infoWd}>
-                                                <TextSemibold style={ [styles.infoTxt, styles.cap] }  >
-                                                    {eventdetail.venue_name}
-                                                </TextSemibold>
 
-                                                <TextSemibold style={styles.infoSub}>
-                                                    {eventdetail.venue_address}
-                                                </TextSemibold>
+                                                {eventdetail.venue_address == "none" &&
+                                                    <>
+                                                        <TextSemibold style={ [styles.infoTxt, styles.cap] }  >
+                                                            Virtual
+                                                        </TextSemibold>
+                                                        <TextSemibold style={styles.infoSub}>
+                                                            Online Event
+                                                        </TextSemibold>  
+                                                    </>
+                                                }
+
+                                                {eventdetail.venue_address != "none" &&
+                                                    <>                                                
+                                                        <TextSemibold style={ [styles.infoTxt, styles.cap] }  >
+                                                            {eventdetail.venue_name}
+                                                        </TextSemibold>
+                                                        <TextSemibold style={styles.infoSub}>
+                                                                {eventdetail.venue_address}
+                                                        </TextSemibold>
+                                                    </>
+                                                }
                                             </View>
                                             
                                             {/* --------- Arrow --------- */}
@@ -707,31 +722,32 @@ const EventDetails = ( {navigation, route} ) => {
 
     function renderEventMap(){
         return (
-            <View
-                style={styles.mapCover}
-            >
+            <>
+                {eventdetail.venue_address != "none" &&
+                    <View style={styles.mapCover}>                  
+                        <MapView
+                            style={styles.mapInner}
+                            initialRegion={{
+                                latitude: parseFloat(eventdetail.latitude),
+                                longitude: parseFloat(eventdetail.longitude),
+                                latitudeDelta: 0.0063,
+                                longitudeDelta: 0.0063,
+                            }}
+                        />
 
-                    <MapView
-                        style={styles.mapInner}
-                        initialRegion={{
-                            latitude: parseFloat(eventdetail.latitude),
-                            longitude: parseFloat(eventdetail.longitude),
-                            latitudeDelta: 0.0063,
-                            longitudeDelta: 0.0063,
-                        }}
-                    />
-                
-
-                <View
-                    style={styles.mapIcon}
-                >
-                        <TouchableOpacity
-                            onPress={() => openMap( eventdetail.latitude, eventdetail.longitude ) }
+                        <View
+                            style={styles.mapIcon}
                         >
-                            <EvilIcons name="external-link" size={24} color="white" />
-                        </TouchableOpacity>
-                </View>
-            </View>
+                                <TouchableOpacity
+                                    onPress={() => openMap( eventdetail.latitude, eventdetail.longitude ) }
+                                >
+                                    <EvilIcons name="external-link" size={24} color="white" />
+                                </TouchableOpacity>
+                        </View>
+                    </View>
+                }
+
+            </>
         )
     }
 

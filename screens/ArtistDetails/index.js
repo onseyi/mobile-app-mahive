@@ -1,19 +1,21 @@
-import React, {useRef, useState, useEffect} from 'react'
+import React, {useRef, useState, useEffect, useContext} from 'react'
 import { StatusBar } from 'expo-status-bar';
 import { View, Image, TouchableOpacity, Animated, FlatList, Platform } from 'react-native'
 import ActivityIndicator from '../../components/ActivityIndicator';
 import styles from './styles';
 import { CardItem } from '../../ecard'
-import { MaterialIcons, AntDesign } from '@expo/vector-icons';
-import { colours, icons } from '../../constants';
+import { MaterialIcons } from '@expo/vector-icons';
+import { icons } from '../../constants';
+import Follow from '../../components/Follow';
 import  { findEventByArt, artistban }  from '../../api/listings'
+import AuthContext from '../../auth/context';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
 import axios from 'axios'
 
 
 const ArtistDetails = ( {navigation, route} ) => {
-
+    const { user } = useContext(AuthContext);
     const { artistdetail } = route.params;
     const [isLoading, setIsLoading] = useState(false);
     const [eventData, setEvent] = useState([]);
@@ -110,36 +112,24 @@ const ArtistDetails = ( {navigation, route} ) => {
                     <View style={styles.mHeadBg}>
                         <View style={styles.mHeadCover} >
                             <View  style={styles.headCover} >
-                                <View
-                                    style={styles.w85}
-                                >
-                                    <TextBold
-                                        style={styles.txtM}
-                                    >
+
+                                <View style={styles.w85} >
+                                    <TextBold style={styles.txtM} >
                                         Upcoming Events with {artistdetail.artist_name}
                                     </TextBold>
-                                    <TextSemibold
-                                        style={styles.txtSub}
-                                    >
+                                    <TextSemibold style={styles.txtSub}>
                                         {artistdetail.artist_category}
                                     </TextSemibold>
                                 </View>
 
-                                { artistdetail.sound_statue == 'active' ?
-                                    (
-                                        <TouchableOpacity
-                                            style={styles.soundIcon}
-                                        >
-                                            <AntDesign name="sound" size={20} color={colours.darkPurple} />
-                                        </TouchableOpacity>
-                                    ) :
-                                    (
-                                        <Image 
-                                            source={icons.user1}
-                                            style={styles.labelIcon}
-                                        />
-                                    )
-                                }
+
+                                <Follow 
+                                    mUser={user?.user?.user_id}
+                                    aId={artistdetail.artist_id}
+                                    aName={artistdetail.artist_name}
+                                    aImage={artistdetail.artist_image}
+                                />
+
                             </View>
                         </View>
                     </View>

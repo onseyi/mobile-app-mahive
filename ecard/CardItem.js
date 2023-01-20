@@ -61,10 +61,19 @@ const CardItem = ({ eimage, title, subtitle, day, month, stime, etime, sticket})
                     { truncate(title, 27) }
                 </TextBold>  
 
-                <TextSemibold  style={styles.eventH2} >
-                    { subtitle }
-                </TextSemibold>  
  
+                { subtitle == "none" &&
+                    <TextSemibold  style={styles.eventH2} >
+                        Virtual
+                    </TextSemibold>   
+                }
+
+                { subtitle != "none" &&
+                    <TextSemibold  style={styles.eventH2} >
+                        { subtitle }
+                    </TextSemibold>  
+                }
+
                 <View style={styles.timer}>
                     <Feather name="clock" size={11} color={colours.purple} style={{ marginRight: 8 }}/> 
                     

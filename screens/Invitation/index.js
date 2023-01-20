@@ -6,10 +6,12 @@ import styles from './styles';
 import { MaterialIcons } from '@expo/vector-icons';
 import { eventban } from '../../api/listings';
 import QRCode from 'react-native-qrcode-svg';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
 
 const Invitation = ({navigation, route}) => {
+    usePreventScreenCapture();
     const { invitedetail } = route.params;
 
   return (

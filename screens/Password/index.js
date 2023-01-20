@@ -1,29 +1,59 @@
-import React from 'react'
+import React, {useState} from 'react'
 import { StatusBar } from 'expo-status-bar';
 import { View, Image, SafeAreaView, TouchableOpacity, TextInput } from 'react-native'
 import styles from './styles';
-import {Formik} from 'formik';
-import * as Yup from 'yup';
 import { colours, images } from '../../constants'
 import { useFonts } from 'expo-font';
 import { MaterialIcons } from '@expo/vector-icons'; 
 import { ErrorMessage } from '../../components';
+import { checkPassword } from '../../api/listings';
 import TextBold from '../../constants/TextBold';
 import TextSemibold from '../../constants/TextSemibold';
-
+import {Formik} from 'formik';
+import * as Yup from 'yup';
+import axios from 'axios'
 
 const validationSchema = Yup.object().shape({
     email: Yup.string().required().email().label("Email")
 });
 
 const Password = ( {navigation} ) => {
-    
+    const [error, setError] = useState(false);
+    const [sucMessage, setSucMessage] = useState('');
+    const [mStatus, setMstatus] = useState('');
+  
     const [loaded] = useFonts({
         Montserrat: require('../../assets/fonts/Montserrat-SemiBold.ttf'),
     });
     
     if (!loaded) {
         return null;
+    }
+
+    const handleSubmit = async ( { email } ) =>{
+        await axios.post(checkPassword, 
+        { 
+            email,
+        })
+        .then((response) => { 
+            setError(false);
+
+            if (response.status === 201) {
+              setSucMessage("Email address is successful")
+              navigation.navigate('NewPassword', {usr: response.data.user.user_id})
+            // navigation.navigate("ChatBox", {idevent: eventdetail}) : 
+            }
+
+            setMstatus(response.status)
+
+            // console.log(response.status)
+            // console.log(response.data)
+            // console.log(response.data.user.user_id)
+        })
+        .catch(error => { 
+          setError(true);
+          console.log(error.response);
+        });         
     }
 
     return (
@@ -68,13 +98,20 @@ const Password = ( {navigation} ) => {
 
                     <View>
 
+
+                        { mStatus == "201" &&
+                                <TextSemibold style={styles.greenMsg}> {sucMessage} </TextSemibold>
+                        }
+
                         <Formik
                             initialValues={{ email: '' }}
-                            onSubmit={values => console.log(values)}
+                            onSubmit={handleSubmit}
                             validationSchema={validationSchema}
                         >
                             { ({ handleChange, handleSubmit, errors, setFieldTouched, touched }) => (
                                <>
+                               <ErrorMessage error="The provided email is not avaliable" visible={error}/>
+                               
                                         {/* -------------- Form -------------- */}
                                         <View>
                                             <TextInput
@@ -95,7 +132,7 @@ const Password = ( {navigation} ) => {
                                                 style={styles.submitBtn}
                                                 onPress={ handleSubmit }
                                             >
-                                                    <TextBold style={styles.fontColor}>Send Password</TextBold>
+                                                    <TextBold style={styles.fontColor}>Submit</TextBold>
                                             </TouchableOpacity>
                                         </View>                              
                                </> 
@@ -109,29 +146,13 @@ const Password = ( {navigation} ) => {
                             style={styles.linkDetail}
                         >
                             <TouchableOpacity
-                                onPress={()=> navigation.navigate("Password")}
+                                onPress={()=> navigation.navigate("Login")}
                             >
                                     <TextSemibold
                                         style={styles.cPurple}
                                     >
-                                        Forgot your password?
+                                        Back to Login
                                     </TextSemibold>
-                            </TouchableOpacity>
-
-                            <TouchableOpacity
-                                onPress={()=> navigation.navigate("Register")}
-                            >
-                                    <TextSemibold
-                                        style={styles.mTxt}
-                                    >
-                                        Don't have an account yet?    
-                                        <TextSemibold
-                                            style={styles.sTxt}
-                                        > 
-                                            Register
-                                        </TextSemibold> 
-
-                                    </TextSemibold>                    
                             </TouchableOpacity>
 
                         </View>

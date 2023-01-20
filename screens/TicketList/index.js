@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View, Image, TouchableOpacity, FlatList } from 'react-native'
 import { colours, images } from '../../constants';
 import { MaterialIcons, MaterialCommunityIcons, AntDesign } from '@expo/vector-icons';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
 import { findUserTicket, userban } from '../../api/listings';
@@ -11,6 +12,7 @@ import AuthContext from '../../auth/context';
 import axios from 'axios'
 
 const TicketList = ({navigation, route}) => {
+    usePreventScreenCapture();
     const { user } = useContext(AuthContext);    
     const { eventid } = route.params;
     const [eTicket, setEticket] = useState([]);

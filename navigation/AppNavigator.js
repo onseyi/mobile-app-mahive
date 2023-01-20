@@ -27,6 +27,7 @@ import TicketList from '../screens/TicketList';
 import ReadMore from '../screens/ReadMore';
 import Settings from '../screens/Settings';
 import ChangePassword from '../screens/ChangePassword';
+import Following from '../screens/Following';
 
 const Stack = createStackNavigator();
 
@@ -119,6 +120,9 @@ const AppNavigator = () => {
 
         {/* SearchItem */}
         <Stack.Screen name="SearchItem" options={{gestureEnabled: false}} component={SearchItem} /> 
+
+        {/* TicketList */}
+        <Stack.Screen name="Following" component={Following} /> 
 
     </Stack.Navigator>
   )

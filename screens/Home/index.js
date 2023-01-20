@@ -1,19 +1,29 @@
 import React, { useState, useEffect, useContext, useRef } from 'react'
 import { StatusBar } from 'expo-status-bar';
-import {View, TouchableOpacity, Image, FlatList,} from 'react-native'
+import {View, TouchableOpacity, Image, FlatList, RefreshControl} from 'react-native'
 import AuthContext from '../../auth/context';
 import { icons } from '../../constants';
 import styles from './styles';
-import { RecentEvent, ArtistEvent, MoreEvent, MonthEvent, BannerCard, BanSlider, SearchBar } from '../../components'
+import { RecentEvent, ArtistEvent, MoreEvent, MonthEvent, BannerCard, BanSlider } from '../../components'
 import { moreEvent } from '../../api/listings'
 import TextBold from '../../constants/TextBold';
 import TextSemibold from '../../constants/TextSemibold';
 import axios from 'axios'
 
+const wait = (timeout) => {
+    return new Promise(resolve => setTimeout(resolve, timeout));
+}
+
 const Home = ({ navigation }) => {
     const { user, setUser } = useContext(AuthContext);
     const [eventData, setEvent] = useState([]);
+    const [refreshing, setRefreshing] = useState(false);
     const mountedRef = useRef(true)
+
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        wait(2000).then(() => setRefreshing(false));
+      }, []);
 
     const getData = async () => {
         await axios.get(moreEvent)
@@ -245,6 +255,7 @@ const Home = ({ navigation }) => {
                         style={{ marginBottom: 50 }}
                     />
                 }
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             />
 
             <StatusBar style="auto" />

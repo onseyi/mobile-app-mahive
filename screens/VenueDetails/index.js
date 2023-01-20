@@ -1,4 +1,4 @@
-import React, {useRef, useState, useEffect}  from 'react'
+import React, {useRef, useState, useEffect, useContext} from 'react'
 import { StatusBar } from 'expo-status-bar';
 import { View, Image, TouchableOpacity, Animated, FlatList, Platform } from 'react-native'
 import ActivityIndicator from '../../components/ActivityIndicator';
@@ -6,13 +6,15 @@ import styles from './styles';
 import { CardItem } from '../../ecard'
 import { MaterialIcons} from '@expo/vector-icons';
 import { icons } from '../../constants';
+import FollowVenue from '../../components/FollowVenue';
 import  { findEventByVen, venueban }  from '../../api/listings'
+import AuthContext from '../../auth/context';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
 import axios from 'axios'
 
 const VenueDetails = ({navigation, route}) => {
-
+    const { user } = useContext(AuthContext);
     const { venuedetail } = route.params;
     const [isLoading, setIsLoading] = useState(false);
     const [eventData, setEvent] = useState([]);
@@ -23,9 +25,9 @@ const VenueDetails = ({navigation, route}) => {
     const HEADER_HEIGHT = Platform.OS === "android" ? 240 : 280;  
 
 
-    useEffect(() => {
+    const getData = async () => {
         setIsLoading(true)
-        axios.get(findEventByVen + venuedetail.venue_id)
+        await axios.get(findEventByVen + venuedetail.venue_id)
         .then((response) => {
             if (!mountedRef.current) return null
             setEvent(response.data)
@@ -34,7 +36,11 @@ const VenueDetails = ({navigation, route}) => {
         .catch(error => { 
             if (!mountedRef.current) return null
             console.log(error) 
-        });
+        });       
+    }
+
+    useEffect(() => {
+        getData();
         return () => {
             mountedRef.current = false
         } 
@@ -105,16 +111,14 @@ const VenueDetails = ({navigation, route}) => {
                             <View style={styles.overlay} />
 
                     </View>
+                
 
                     <View style={styles.mHeadBg}>
                         <View  style={styles.mHeadCover} >
                             <View  style={styles.headCover} >
-                                <View
-                                    style={styles.w85}
-                                >
-                                    <TextBold
-                                        style={styles.txtM}
-                                    >
+
+                                <View style={styles.w85} >
+                                    <TextBold style={styles.txtM} >
                                         {venuedetail.venue_name}
                                     </TextBold>
                                     <TextSemibold
@@ -124,9 +128,12 @@ const VenueDetails = ({navigation, route}) => {
                                     </TextSemibold>
                                 </View>
 
-                                <Image 
-                                    source={icons.location}
-                                    style={styles.labelIcon}
+
+                                <FollowVenue 
+                                    mUser={user?.user?.user_id}
+                                    vId={venuedetail.venue_id}
+                                    vName={venuedetail.venue_name}
+                                    vImage={venuedetail.venue_image}                                
                                 />
 
                             </View>

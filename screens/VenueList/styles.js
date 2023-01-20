@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
         backgroundColor: colours.lightPurple,
         borderColor: colours.gray0,
         borderBottomWidth: 1,
+        zIndex: 2
     },
     searchBarCover:{
         flexDirection: 'row',
@@ -56,12 +57,20 @@ const styles = StyleSheet.create({
         alignItems: 'center'
       },
       sbarIcon:{
+        position: 'absolute',
+        top: 21,
+        left: 40,
+        zIndex: 3,
         width: 16,
         height: 16,
         tintColor: colours.darkPurple 
     },  
     mleft:{
         marginLeft: 10,
+    },
+    sLoader:{
+        marginVertical: 25,
+        alignItems: 'center'
     },
 })
 

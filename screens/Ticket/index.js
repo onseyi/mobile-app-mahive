@@ -3,11 +3,13 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView, Text, View, TouchableOpacity, FlatList, Platform } from 'react-native'
 import styles from './styles';
 import { MaterialIcons } from '@expo/vector-icons';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
 import QRCode from 'react-native-qrcode-svg';
 
 const Ticket = ({navigation, route}) => {
+    usePreventScreenCapture();
     const { ticket } = route.params;
     
 

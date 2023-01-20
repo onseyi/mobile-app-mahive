@@ -17,10 +17,11 @@
       "assets/images/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mahive.app"
     },
     "android": {
-      "package": "com.mbd.mahive",
+      "package": "com.mahive.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",

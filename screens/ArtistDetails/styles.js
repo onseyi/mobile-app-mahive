@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     w85:{
-        width: '85%',
+        width: '55%',
     },
     txtM:{
         color: colours.darkPurple,
@@ -139,7 +139,23 @@ const styles = StyleSheet.create({
         marginVertical: 20,
         justifyContent: 'center',
         alignItems: 'center'
-    }
+    },
+    btnLine:{
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: colours.purple,
+        borderRadius: 5,
+        padding: 8
+    },
+    bTxt:{
+        fontSize: 13,
+        color: colours.purple
+    },
+    hiddenText:{
+        opacity: 0, 
+        height: 0
+    },
 })
 
 export default styles;

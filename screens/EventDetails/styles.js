@@ -137,14 +137,14 @@ const styles = StyleSheet.create({
     },
     infoWd:{
         marginVertical: 20,
-        width: '65%'
+        width: '70%'
     },
     InfoIcon:{
         width: 45,
         height: 45,
         backgroundColor: colours.lightPurple,
         borderRadius: 50,
-        marginRight: 30,
+        marginRight: 20,
         justifyContent: 'center',
         alignItems: 'center',
         marginVertical: 7

@@ -18,6 +18,8 @@ import AttendingEvent from "./AttendingEvent";
 import BookmarkNum from "./BookmarkNum";
 import OfflineNotice from "./OfflineNotice";
 import RegEventUser from "./RegEventUser";
+import Follow from "./Follow";
+import FollowVenue from "./FollowVenue";
 
 export {
     RecentEvent,
@@ -39,5 +41,7 @@ export {
     AttendingEvent,
     BookmarkNum,
     OfflineNotice,
-    RegEventUser
+    RegEventUser,
+    Follow,
+    FollowVenue
 };

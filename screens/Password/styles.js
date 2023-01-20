@@ -89,8 +89,13 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: colours.gray5, 
         marginBottom: 8,
-        textAlign: 'center'
-    }
+        textAlign: 'center',
+        width: 350
+    },
+    greenMsg:{
+        color: colours.purple,
+        fontSize: 12    
+      },
 })
 
 export default styles;

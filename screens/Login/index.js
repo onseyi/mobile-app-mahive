@@ -173,9 +173,10 @@ const Login = ( {navigation} ) => {
                             style={styles.linkDetail}
                         >
                             <Pressable  
-                                onPress={() => {
-                                    Linking.openURL(resetPassword);          
-                                }}
+                                // onPress={() => {
+                                //     Linking.openURL(resetPassword);          
+                                // }}
+                                onPress={()=> navigation.navigate("Password")}
                             > 
                                     <TextSemibold
                                         style={styles.cPurple}

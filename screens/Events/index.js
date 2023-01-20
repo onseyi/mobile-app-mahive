@@ -5,7 +5,7 @@ import styles from './styles';
 import { TabBar, TabView, SceneMap } from 'react-native-tab-view'
 import { eventList, venueList } from '../../constants/dummyData';
 import { colours, icons } from '../../constants';
-import  { artistLink, artistban }  from '../../api/listings'
+import  { artistLink, artistban, venueLink, venueban }  from '../../api/listings'
 import { CardDetail} from '../../ecard'
 import { MaterialIcons } from '@expo/vector-icons'; 
 import { useFonts } from 'expo-font';
@@ -112,28 +112,44 @@ const Events = ( {navigation} ) => {
                 style={styles.listCover}
             >
                 <FlatList 
-                    data = {venueList}
+                    data = {venueData}
                     listKey="venue-list"
                     keyExtractor={item => item.id}
                     showsVerticalScrollIndicator = {false}  
                     renderItem={({item}) => {
                         return (
                             <TouchableOpacity
-                            onPress={() => navigation.navigate("VenueList", {venuelist: item})}
+                                onPress={ () => navigation.navigate ('VenueDetails', {venuedetail: item}) }
                             >
-                                <View
-                                    style={styles.listInner}                           
-                                >
-                                    {/* --------- Venue Category --------- */}
-                                    <TextSemibold>
-                                        { item.venue_category }  
-                                    </TextSemibold>
-
-                                    <MaterialIcons name="keyboard-arrow-right" size={26} color={colours.gray5} />
-                                </View>
+                                <CardDetail 
+                                    host= {venueban}
+                                    eimage={item.venue_image}
+                                    title={item.venue_name}
+                                    subtitle={truncate(item.venue_address, 35)}
+                                />
                             </TouchableOpacity>
                         )
                     }}
+                    ListFooterComponent = {
+                        <View>
+                                <TouchableOpacity
+                                    onPress={()=> navigation.navigate("VenueList")}
+                                    style={styles.tabLink}
+                                >
+                                    <TextSemibold
+                                        style={{
+                                            color: colours.purple
+                                        }}
+                                    >
+                                        More Venue
+                                    </TextSemibold>
+
+                                    <MaterialIcons name="keyboard-arrow-right" size={26} color={colours.purple} />
+                                </TouchableOpacity>
+
+                            <View style={styles.space}></View>
+                        </View>
+                    }
                 />
             </View>
 
@@ -239,11 +255,21 @@ const Events = ( {navigation} ) => {
       { key: 'third', title: 'Artists' },
     ]);
 
+    const truncate = (str, n) => {
+        return str?.length > n ? str.substr(0, n - 1) + "..." : str;
+    };
+    const [venueData, setVenue] = useState([]);
     const [artistData, setArtist] = useState([]);
 
     useEffect(() => {
-        axios.get(artistLink)
-        .then((response) => setArtist(response.data))
+        axios.all([
+            axios.get(venueLink),
+            axios.get(artistLink)
+        ])
+        .then(responseArr => {
+            setVenue(responseArr[0].data);
+            setArtist(responseArr[1].data);
+       })
         .catch(error => { console.log(error) });
     }, []);
 

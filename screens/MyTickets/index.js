@@ -6,6 +6,7 @@ import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { similarUserTicket, userban } from '../../api/listings';
 import { AntDesign } from '@expo/vector-icons';
 import { CountTicket } from '../../components';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import TextRegular from '../../constants/TextRegular';
 import TextSemibold from '../../constants/TextSemibold';
 import TextBold from '../../constants/TextBold';
@@ -18,6 +19,8 @@ const truncate = (str, n) => {
 };
 
 const MyTickets = ({navigation}) => {
+    usePreventScreenCapture();
+
     const { user } = useContext(AuthContext);    
     const [myTicket, setMyticket] = useState([]);
     const mountedRef = useRef(true);
@@ -63,7 +66,7 @@ const MyTickets = ({navigation}) => {
 
             <View style={styles.subTitle}>
                 <TextSemibold  style={styles.sTxt}>
-                    Tickets LIst
+                    Tickets List
                 </TextSemibold>
 
                 <MaterialCommunityIcons name="ticket-confirmation-outline" size={22} color={colours.purple} />

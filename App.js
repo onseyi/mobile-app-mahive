@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import AppLoading from 'expo-app-loading';
+import React, { useState, useEffect } from 'react'
+import * as SplashScreen from 'expo-splash-screen';
 import { NavigationContainer } from '@react-navigation/native';
 import AuthNavigator from './navigation/AuthNavigator';
 import AppNavigator from './navigation/AppNavigator';
@@ -10,22 +10,28 @@ import { OfflineNotice } from './components';
 
 const App = () => {
   const [user, setUser] = useState();
-  const [isReady, setIsReady] = useState(false);
+  const [appIsReady, setAppIsReady] = useState(false);
+  
+  useEffect(() => {
+      async function prepare() {
+        try {
+          const token = await authStorage.getToken();
+          if (!token) return;
+          setUser(JSON.parse(token));
+          await new Promise(resolve => setTimeout(resolve, 2000));
+        } catch (e) {
+          console.warn(e);
+        } finally {
+          setAppIsReady(true);
+          await SplashScreen.hideAsync();
+        }
+      }
+  
+      prepare();
+  }, []);
 
-  const restoreToken = async () => {
-    const token = await authStorage.getToken();
-    if (!token) return;
-    setUser(JSON.parse(token));
-  }
-
-  if (!isReady) {
-    return (
-      <AppLoading
-        startAsync={restoreToken}
-        onFinish={() => setIsReady(true)}
-        onError={console.warn}
-      />
-    );
+  if (!appIsReady) {
+      return null;
   }
 
   return (

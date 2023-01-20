@@ -35,10 +35,11 @@ const styles = StyleSheet.create({
       height: height
   },  
   bgColorInner:{
-    paddingVertical:10,
+    paddingVertical:12,
     backgroundColor: colours.lightPurple,
     borderColor: colours.gray0,
     borderBottomWidth: 1,
+    zIndex: 2
   },
   sLoader:{
     marginVertical: 25,
@@ -59,6 +60,10 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   sbarIcon:{
+    position: 'absolute',
+    top: 21,
+    left: 40,
+    zIndex: 3,
     width: 16,
     height: 16,
     tintColor: colours.darkPurple 
