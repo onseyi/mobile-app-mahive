@@ -1,4 +1,4 @@
-import { StyleSheet, Dimensions } from 'react-native'
+import { StyleSheet, Dimensions, Platform } from 'react-native'
 import { colours } from '../../constants'
 
 const { width, height } = Dimensions.get("window");
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     sliderBCover:{
-        marginVertical: 25,
+        marginVertical: 20,
         backgroundColor: colours.lightPurple,
         borderColor: colours.gray0,
         borderBottomWidth:1,
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     searchBarContain: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        marginTop: 52,
+        marginTop: Platform.OS === "android" ? 35 : 45,
         paddingVertical: 15,
         marginHorizontal: 20
     },

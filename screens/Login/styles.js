@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     headInnerCv:{
-        width: '100%',
+        width: '95%',
         position: 'absolute',
         top: 60,
     },
