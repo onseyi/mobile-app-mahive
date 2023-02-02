@@ -18,10 +18,10 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mahive.app"
+      "bundleIdentifier": "com.mahive"
     },
     "android": {
-      "package": "com.mahive.app",
+      "package": "com.mahive",
       "versionCode": 4,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
