@@ -182,18 +182,40 @@ const Register = ( {navigation} ) => {
                         <View
                             style={styles.linkDetail}
                         >
-                            <TouchableOpacity
-                                onPress={()=> navigation.navigate("Password")}
-                            >
+
                                 <TextSemibold style={styles.mTxt}>
                                         If your are creating a new account, 
-                                        Terms & Conditions 
+                                        
+                                        <Pressable  
+                                            onPress={() => {
+                                                Linking.openURL('https://mahive.co/terms');          
+                                            }}
+                                        > 
+                                            <TextSemibold
+                                                style={styles.sTxt2}
+                                            >
+                                                Terms & Conditions 
+                                            </TextSemibold>
+                                        </Pressable>
+
                                         and 
-                                        Privacy Policy 
+
+                                        <Pressable  
+                                            onPress={() => {
+                                                Linking.openURL('https://mahive.co/privacy-policy');          
+                                            }}
+                                        > 
+                                            <TextSemibold
+                                                style={styles.sTxt2}
+                                            >
+                                            Privacy Policy 
+                                            </TextSemibold>  
+                                        </Pressable>
+                                        
                                         will apply.
                                 </TextSemibold>
 
-                            </TouchableOpacity>
+                            
 
                             <TouchableOpacity
                                 onPress={()=> navigation.navigate("Login")} 

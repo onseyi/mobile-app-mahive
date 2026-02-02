@@ -128,13 +128,15 @@ const VenueDetails = ({navigation, route}) => {
                                     </TextSemibold>
                                 </View>
 
+                                <View style={styles.w30} >
 
-                                <FollowVenue 
-                                    mUser={user?.user?.user_id}
-                                    vId={venuedetail.venue_id}
-                                    vName={venuedetail.venue_name}
-                                    vImage={venuedetail.venue_image}                                
-                                />
+                                    <FollowVenue 
+                                        mUser={user?.user?.user_id}
+                                        vId={venuedetail.venue_id}
+                                        vName={venuedetail.venue_name}
+                                        vImage={venuedetail.venue_image}                                
+                                    />
+                                </View>
 
                             </View>
                         </View>

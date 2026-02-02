@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react'
 import { StatusBar } from 'expo-status-bar';
 import {Text, View, FlatList, TouchableOpacity, useWindowDimensions, Image, Pressable, TextInput } from 'react-native'
 import styles from './styles';
-import { TabBar, TabView, SceneMap } from 'react-native-tab-view'
+import { TabBar, TabView, SceneMap, TabBarItem } from 'react-native-tab-view'
 import { eventList, venueList } from '../../constants/dummyData';
 import { colours, icons } from '../../constants';
 import  { artistLink, artistban, venueLink, venueban }  from '../../api/listings'
@@ -320,9 +320,13 @@ const Events = ( {navigation} ) => {
                         indicatorStyle={{ backgroundColor: colours.purple }}
                         renderLabel={({ route, focused }) => (
                             <Text style={[focused ? styles.activeTabTextColor : styles.tabTextColor]}>
-                              {route.title}
+                                {route.title}
                             </Text>
                         )}
+                        renderTabBarItem={(itemProps) => {
+                            const { key, ...rest } = itemProps; // Extract key
+                            return <TabBarItem key={key} {...rest} />; // Pass key directly
+                        }}
                     />} 
                 />
             </View>

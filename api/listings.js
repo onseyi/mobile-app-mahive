@@ -9,6 +9,7 @@ export const advertban = client.baseURL+"/banner/ad_banner";
 export const resetPassword = client.baseURL+"/password/reset";
 
 export const eventMonth = client.baseURL+"/api/event-month";
+export const monthEventMore = client.baseURL+"/api/more-event-month";
 export const recentEvent = client.baseURL+"/api/recent-event";
 export const moreEvent = client.baseURL+"/api/more-event";
 export const banEvent = client.baseURL+"/api/event-banner";

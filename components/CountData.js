@@ -21,23 +21,37 @@ const CountData = () => {
 
   useEffect(() => {
     axios.all([
-        axios.get(countTicket + user?.user?.user_id),
-        axios.get(bookmarkEvent + user?.user?.user_id),
-        axios.get(countAttend + user?.user?.user_id),
-        axios.get(countListedE + user?.user?.user_id),
-        axios.get(countSoldTic + user?.user?.user_id),
-        axios.get(countTicketed + user?.user?.user_id),
+          axios.get(bookmarkEvent + user?.user?.user_id),
+          axios.get(countAttend + user?.user?.user_id),
+          axios.get(countTicket + user?.user?.user_id),
        ])
        .then(responseArr => {
-            countMyticket(responseArr[0].data);
-            countBookmark(responseArr[1].data);
-            countMyAttend(responseArr[2].data);
-            countListed(responseArr[3].data);
-            countSold(responseArr[4].data);
-            countMyTicketed(responseArr[5].data);
+          countBookmark(responseArr[0].data);
+          countMyAttend(responseArr[1].data);
+          countMyticket(responseArr[2].data); 
        })
        .catch(error => { console.log(error.responseArr) });
-  }, []);  
+  }, []);
+
+  useEffect(() => {
+      axios.get(countListedE + user?.user?.user_id)
+      .then(response => {
+        countListed(response.data);
+      })
+      .catch(error => { console.log(error); });
+  }, []);
+
+  useEffect(() => {
+    axios.all([
+          axios.get(countSoldTic + user?.user?.user_id),
+          axios.get(countTicketed + user?.user?.user_id),
+       ])
+       .then(responseArr => {
+          countSold(responseArr[0].data);
+          countMyTicketed(responseArr[1].data);           
+       })
+       .catch(error => { console.log(error.responseArr) });
+  }, []);
 
 
   return (

@@ -6,7 +6,7 @@ import styles from './styles';
 import { MaterialIcons } from '@expo/vector-icons';
 import { CardItem } from '../../ecard'
 import { colours } from '../../constants';
-import  { loadMonthEvn }  from '../../api/listings'
+import  { loadMonthEvn, monthEventMore }  from '../../api/listings'
 import TextBold from '../../constants/TextBold';
 import axios from 'axios'
 
@@ -20,21 +20,16 @@ const MonthEventList = ( {navigation} ) => {
 
   const getData = async () => {
         setIsLoading(true)
-        await axios.get(loadMonthEvn+currentPage)
+        await axios.get(monthEventMore)
         .then((response) => {
-            if (!mountedRef.current) {
-                if (currentPage > 1) {
-                    setEvent([...eventData, ...response.data.data])
-                    setIsLoading(false)
-                    return
-                }
-                return null
-            }
-            setEvent([...eventData, ...response.data.data])
+            if (!mountedRef.current) return null
+            setEvent(response.data)
             setIsLoading(false)
-            mountedRef.current = false   
         })
-        .catch((error) => { console.log(error)  });
+        .catch(error => {
+            if (!mountedRef.current) return null
+            console.log(error)
+        });
   }
 
 
@@ -43,7 +38,7 @@ const MonthEventList = ( {navigation} ) => {
       return () => {
         mountedRef.current = false
       }
-  }, [currentPage]);
+  }, []);
 
 
 

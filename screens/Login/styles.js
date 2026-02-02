@@ -77,12 +77,13 @@ const styles = StyleSheet.create({
         color: colours.purple,        
     },
     title:{
-        fontSize: 15,
+        fontSize: 18,
         color: colours.darkPurple, 
     },
     stitle:{
         fontSize: 12,
         color: colours.gray5, 
+        marginVertical: 2, 
         marginBottom: 8,
         textAlign: 'center'
     },

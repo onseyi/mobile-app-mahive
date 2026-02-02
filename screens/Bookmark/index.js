@@ -1,6 +1,7 @@
 import React, {useEffect, useState, useContext, useRef} from 'react'
 import { StatusBar } from 'expo-status-bar';
 import { View, FlatList, TouchableOpacity } from 'react-native'
+import ActivityIndicator from '../../components/ActivityIndicator';
 import { Image } from 'react-native-expo-image-cache'
 import { colours } from '../../constants';
 import { MaterialIcons, FontAwesome } from '@expo/vector-icons';
@@ -33,6 +34,15 @@ const Bookmark = ({navigation}) => {
             mountedRef.current = false
         }  
     }, []);
+
+    const renderLoader = () => {
+        return (
+            isLoading ?
+            <View style={styles.sLoader}>
+                  <ActivityIndicator visible={true} />
+            </View> : null
+        )
+    }
 
     return (
         <View>
@@ -92,6 +102,7 @@ const Bookmark = ({navigation}) => {
                                 </TouchableOpacity>
                             )
                         }}
+                        ListFooterComponent = {renderLoader}
                         ItemSeparatorComponent={ () => 
                             <View style={styles.mH}>
                                 <View style={styles.line} />

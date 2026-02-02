@@ -2,16 +2,14 @@
   "expo": {
     "name": "Mahive",
     "slug": "mahive",
-    "version": "1.0.3",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "cover",
-      "backgroundColor": "#7022a9"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0
+      "backgroundColor": "#4628A8"
     },
     "assetBundlePatterns": [
       "assets/images/*"
@@ -21,24 +19,32 @@
       "bundleIdentifier": "com.mahive"
     },
     "android": {
+      "permissions": [
+        "com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
+      ],
       "package": "com.mahive",
-      "versionCode": 4,
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#4628a8"
+        "backgroundColor": "#4628A8"
       },
-      "config":{
-        "googleMaps":{
-          "apiKey":"AIzaSyANZkUljyqBPFMaTVaaP3c4-NFxyrjxuZY"
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyANZkUljyqBPFMaTVaaP3c4-NFxyrjxuZY"
         }
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "owner": "madebyd",
     "extra": {
       "eas": {
-        "projectId": "f430ba77-7956-4369-a647-fded8949854a"
+        "projectId": "3850a26b-87cd-4361-950f-059ca43d512a"
       }
     }
   }

@@ -13,12 +13,15 @@ import TextBold from '../../constants/TextBold';
 import styles from './styles';
 import * as ImagePicker from 'expo-image-picker';
 import authStorage from '../../auth/storage';
+import TextRegular from '../../constants/TextRegular';
+import axios from 'axios'
 
 const Panel = ({ navigation }) => {
   const { user, setUser } = useContext(AuthContext);
   const [image, setImage] = useState(null);
   const [loading, setLoading] = useState(false)
 
+  
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -112,7 +115,7 @@ const Panel = ({ navigation }) => {
 
 
       <View>
-        <CountData  />
+            <CountData  />
       </View>
 
 

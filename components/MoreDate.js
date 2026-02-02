@@ -8,14 +8,14 @@ import TextRegular from '../constants/TextRegular';
 
 function convertMonth(edate){
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const d = new Date(edate);
-    return monthNames[d.getUTCMonth()];
+    const parts = edate.split(' ');
+    const monthIndex = monthNames.findIndex(month => month === parts[0]);
+    return monthNames[monthIndex];
 }
 
-function convertDate(edate){
-    const d = new Date(edate);
-    const day = d.getUTCDate() + 1;
-    return day;
+function convertDate(edate) {
+    const parts = edate.split(' ');
+    return parts[1];
 }
 
 const MoreDate = ({tourData}) => {

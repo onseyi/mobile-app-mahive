@@ -45,6 +45,7 @@ const Following = ({navigation}) => {
                             </TouchableOpacity>
                         )
                     }}
+                    ListFooterComponent = {renderLoader}
                 />   
 
             </View>
@@ -81,6 +82,7 @@ const Following = ({navigation}) => {
                             </TouchableOpacity>
                         )
                     }}
+                    ListFooterComponent = {renderLoader}
                 />   
 
             </View>
@@ -136,8 +138,14 @@ const Following = ({navigation}) => {
             }
      }, []);   
 
-
-
+     const renderLoader = () => {
+        return (
+            isLoading ?
+            <View style={styles.sLoader}>
+                  <ActivityIndicator visible={true} />
+            </View> : null
+        )
+    }
 
      const searchFilter = (text) => {
         if (text) {

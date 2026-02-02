@@ -23,29 +23,25 @@ const EventList = ( {navigation, route} ) => {
 
     const getData = async () => {
         setIsLoading(true)
-        await axios.get(loadEventCat + eventlist.category_id + '&page=' +currentPage)
+        await axios.get(loadEventCat + eventlist.category_id)
         .then((response) => {
-            if (!mountedRef.current) {
-                if (currentPage > 1) {
-                    setEvent([...eventData, ...response.data.data])
-                    setIsLoading(false)
-                    return
-                }
-                return null
-            }
+            if (!mountedRef.current) return null
             setEvent([...eventData, ...response.data.data])
             setIsLoading(false)
-            mountedRef.current = false
         })
-        .catch((error) => { console.log(error)  });
-    }
+        .catch(error => {
+            if (!mountedRef.current) return null
+            console.log(error)
+        });
+  }
 
-    useEffect(() => {    
-        getData();
-        return () => {
-            mountedRef.current = false
-        }
-    }, [currentPage]);
+
+  useEffect(() => {    
+      getData();
+      return () => {
+        mountedRef.current = false
+      }
+  }, []);
 
 
 

@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     },
     viewerCv:{
         flexDirection: 'row',
-        width: '88%',
+        width: '50%',
         // alignItems: 'center'        
     },
     vCount:{
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     noUser:{
         flexDirection: 'row',
         justifyContent: 'space-between',
-        width: '52%'
+        width: '60%'
     },
     aItems:{alignItems: 'center'},
     readm:{color: colours.purple, marginVertical: 10},

@@ -78,13 +78,21 @@ const styles = StyleSheet.create({
         left: 3,
         color: colours.purple,        
     },
+    sTxt2:{
+        position: 'relative',
+        top: 4,
+        flexWrap:'wrap',
+        marginHorizontal: 7,
+        color: colours.purple,        
+    },    
     title:{
-        fontSize: 15,
+        fontSize: 17,
         color: colours.darkPurple, 
     },
     stitle:{
         fontSize: 12,
-        color: colours.gray5, 
+        color: colours.gray5,
+        marginVertical: 2, 
         marginBottom: 8,
         textAlign: 'center'
     }

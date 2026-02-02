@@ -75,7 +75,7 @@ const EventDetails = ({ navigation, route }) => {
     useEffect(() => {
         axios.all([
             axios.get(findArtistByEvent + eventdetail.event_id),
-            axios.get(similarEvent + eventdetail.event_category),
+            axios.get(similarEvent + eventdetail.event_category + '/' + eventdetail.event_id),
             axios.get(userAttendee + user?.user?.user_id + '/' + eventdetail.event_id),
             axios.get(userBookmark + user?.user?.user_id + '/' + eventdetail.event_id),
             axios.get(ChatUser + eventdetail.event_id),

@@ -63,7 +63,10 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     w85:{
-        width: '55%',
+        width: '70%',
+    },
+    w30:{
+        width: '30%',
     },
     txtM:{
         color: colours.darkPurple,
